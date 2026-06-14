@@ -1,0 +1,38 @@
+{
+  "devices": [
+    {
+      "id": "1",
+      "name": "Front Door Camera",
+      "type": "Camera",
+      "location": "Main Entrance",
+      "status": "Active",
+      "battery": 92
+    },
+    {
+      "id": "2",
+      "name": "Backyard Motion Sensor",
+      "type": "Sensor",
+      "location": "Rear Garden",
+      "status": "Active",
+      "battery": 45
+    },
+    {
+      "id": "3",
+      "name": "Living Room Smart Lock",
+      "type": "Lock",
+      "location": "Living Room",
+      "status": "Locked",
+      "battery": 88
+    }
+  ],
+  "alerts": [
+    {
+      "id": "1",
+      "title": "Motion Detected",
+      "severity": "Medium",
+      "timestamp": "2026-06-13 21:30",
+      "resolved": false
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

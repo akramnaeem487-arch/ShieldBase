@@ -1,0 +1,122 @@
+/* =========================================================================
+   ShieldBase - Premium Cyberpunk Dark Theme Styling (Readability Patch)
+   ========================================================================= */
+
+:root {
+    --bg-dark-core: #0f111a;
+    --bg-card-glass: rgba(22, 27, 46, 0.7);
+    --neon-cyan: #00f2fe;
+    --neon-blue: #0d6efd;
+    --neon-success: #39ff14;
+    --neon-warning: #ffb900;
+    --neon-danger: #ff0055;
+    --text-muted-cool: #a0aec0; /* Lighter grey for high contrast labels */
+    --transition-snappy: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background-color: var(--bg-dark-core) !important;
+    color: #f7fafc !important; /* Stark white baseline text */
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+
+.card {
+    background: var(--bg-card-glass) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12) !important; /* Brightened border */
+    border-radius: 16px !important;
+    transition: var(--transition-snappy);
+}
+
+#deviceContainer .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--neon-cyan) !important;
+    box-shadow: 0 10px 30px rgba(0, 242, 254, 0.15) !important;
+}
+
+#statsRow .card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 10px 30px rgba(255, 185, 0, 0.1) !important;
+}
+
+/* HIGH READABILITY FORM INPUT FIELDS */
+.form-control, .form-select {
+    background-color: #1a202c !important; /* Distinct dark charcoal box */
+    border: 1px solid rgba(255, 255, 255, 0.4) !important; /* Highly visible border outline */
+    color: #ffffff !important; /* Pure white text inside input boxes */
+    border-radius: 10px !important;
+    font-weight: 500;
+    transition: var(--transition-snappy);
+}
+
+/* Custom styles forcing browser placeholder text to be light grey instead of dark black */
+.form-control::placeholder {
+    color: #cbd5e0 !important;
+    opacity: 1;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--neon-cyan) !important;
+    box-shadow: 0 0 0 4px rgba(0, 242, 254, 0.25) !important;
+    color: #ffffff !important;
+}
+
+/* Forces drop-down picker item options to show clearly with white text on dark background */
+.form-select option {
+    background-color: #1a202c !important;
+    color: #ffffff !important;
+}
+
+.badge {
+    padding: 0.5em 0.8em !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+}
+
+.bg-success {
+    background-color: rgba(57, 255, 20, 0.15) !important;
+    color: var(--neon-success) !important;
+    border: 1px solid var(--neon-success);
+}
+
+.bg-info {
+    background-color: rgba(0, 242, 254, 0.15) !important;
+    color: var(--neon-cyan) !important;
+    border: 1px solid var(--neon-cyan);
+}
+
+.bg-warning {
+    background-color: rgba(255, 185, 0, 0.15) !important;
+    color: var(--neon-warning) !important;
+    border: 1px solid var(--neon-warning);
+}
+
+.table {
+    color: #f7fafc !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.table th {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    color: #ffffff !important;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2) !important;
+    text-uppercase: true;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.table td {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.alert-info {
+    background-color: rgba(13, 110, 253, 0.1) !important;
+    color: var(--neon-cyan) !important;
+    border: 1px solid rgba(0, 242, 254, 0.2) !important;
+}

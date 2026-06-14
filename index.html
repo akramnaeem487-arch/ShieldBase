@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldBase - Home Security Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-info" href="index.html">🛡️ ShieldBase Core</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="index.html">User Dashboard</a>
+                <a class="nav-link text-warning fw-bold" href="admin.html">Admin Panel ⚙️</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        
+        <header class="mb-4">
+            <h1 class="fw-bold text-white">System Status</h1>
+            <p style="color: #8a94b5;">Real-time overview of your smart home security environment.</p>
+        </header>
+
+        <div id="loadingState" class="alert alert-info text-center d-none" role="alert">
+            <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+            Connecting to ShieldBase Mainframe Security Core...
+        </div>
+        <div id="errorState" class="alert alert-danger text-center d-none" role="alert">
+            ⚠️ Security Gateway Unreachable. Please check your local JSON backend connection status.
+        </div>
+
+        <div class="row g-4">
+            <section class="col-md-7">
+                <div class="card shadow-sm bg-transparent">
+                    <div class="card-header bg-transparent border-bottom border-secondary d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold text-white">Connected Hardware</h5>
+                        <select id="deviceFilter" class="form-select form-select-sm w-auto">
+                            <option value="All">All Types</option>
+                            <option value="Camera">Hardware Cameras</option>
+                            <option value="Sensor">Environmental Sensors</option>
+                            <option value="Lock">Automated Door Locks</option>
+                        </select>
+                    </div>
+                    <div class="card-body">
+                        <div id="deviceContainer" class="row row-cols-1 row-cols-md-2 g-3">
+                            </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="col-md-5">
+                <div class="card shadow-sm border-0 bg-transparent">
+                    <div class="card-header bg-primary text-white border-0" style="border-radius: 16px 16px 0 0 !important;">
+                        <h5 class="mb-0 fw-bold">Register New Hardware</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="incidentForm" novalidate>
+                            
+                            <div class="mb-3">
+                                <label for="inputName" class="form-label text-white-50">Item Name / Tag</label>
+                                <input type="text" class="form-control" id="inputName" required placeholder="e.g., Garage Alleyway Camera">
+                                <div class="invalid-feedback">Please enter a valid descriptive identity tag name.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputType" class="form-label text-white-50">Classification Category</label>
+                                <select class="form-select" id="inputType" required>
+                                    <option value="">Select configuration...</option>
+                                    <option value="Camera">Camera Hardware</option>
+                                    <option value="Sensor">Environmental Sensor</option>
+                                    <option value="Lock">Automated Door Lock</option>
+                                </select>
+                                <div class="invalid-feedback">Please classify the technical infrastructure category.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputLocation" class="form-label text-white-50">Deployment Zone Location</label>
+                                <input type="text" class="form-control" id="inputLocation" required placeholder="e.g., Main Perimeter Gate">
+                                <div class="invalid-feedback">Please enter the exact zone deployment installation location.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputStatus" class="form-label text-white-50">Initial Operational Parameter State</label>
+                                <select class="form-select" id="inputStatus" required>
+                                    <option value="">Select default state...</option>
+                                    <option value="Active">Active / Live Monitoring</option>
+                                    <option value="Locked">Secured / Engaged Lock</option>
+                                    <option value="Maintenance">Offline Maintenance Mode</option>
+                                </select>
+                                <div class="invalid-feedback">Select an entry validation condition state.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputBattery" class="form-label text-white-50">Current Internal Battery Metric (%)</label>
+                                <input type="number" class="form-control" id="inputBattery" min="1" max="100" required placeholder="Values 1 to 100">
+                                <div class="invalid-feedback">Please insert a correct capacity value integer bounded from 1 to 100.</div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 fw-bold py-2 mt-2">Initialize System Registration</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
